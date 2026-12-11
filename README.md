@@ -54,7 +54,7 @@ Free-tier limits may change. At implementation, Supabase Free included 50,000 mo
 Supabase pauses Free plan projects that get too few database queries in 7 days. The Cloudflare Worker in `workers/supabase-keepalive` calls `public.keepalive()` twice a day (06:17 and 18:17 UTC). The function only returns the database clock and reads no table; the Worker uses the publishable key, never the secret key, and has no public URL.
 
 1. Run `supabase/migrations/20261211000000_keepalive.sql` in the Supabase SQL editor.
-2. From `workers/supabase-keepalive`: `npx wrangler@4 login`, then `npx wrangler@4 secret put SUPABASE_PUBLISHABLE_KEY` (the same publishable key Heroku uses), then `npx wrangler@4 deploy`.
+2. From `workers/supabase-keepalive`: `npx wrangler@4 login` with the company Cloudflare login (set `CLOUDFLARE_ACCOUNT_ID` if it sees more than one account), then `npx wrangler@4 deploy`, then `npx wrangler@4 secret put SUPABASE_PUBLISHABLE_KEY` (the same publishable key Heroku uses). If the deploy says the account needs a workers.dev subdomain, open **Workers & Pages** once in the Cloudflare dashboard and deploy again; the cron schedule is not saved until then.
 3. Check runs under the Worker's **Logs** in the Cloudflare dashboard; a failed run (bad key, missing function, Supabase down) shows as an error there.
 
 ### Shared password (existing deployment)
