@@ -49,6 +49,14 @@ Code-request cookies expire after 10 minutes. Each 15-minute window allows 3 cod
 
 Free-tier limits may change. At implementation, Supabase Free included 50,000 monthly active users and could pause after a week of inactivity; Resend Free included 3,000 emails/month, capped at 100/day. Check [Supabase pricing](https://supabase.com/pricing) and [Resend pricing](https://resend.com/pricing) before rollout.
 
+### Keeping the Supabase project awake
+
+Supabase pauses Free plan projects that get too few database queries in 7 days. The Cloudflare Worker in `workers/supabase-keepalive` calls `public.keepalive()` twice a day (06:17 and 18:17 UTC). The function only returns the database clock and reads no table; the Worker uses the publishable key, never the secret key, and has no public URL.
+
+1. Run `supabase/migrations/20261211000000_keepalive.sql` in the Supabase SQL editor.
+2. From `workers/supabase-keepalive`: `npx wrangler@4 login`, then `npx wrangler@4 secret put SUPABASE_PUBLISHABLE_KEY` (the same publishable key Heroku uses), then `npx wrangler@4 deploy`.
+3. Check runs under the Worker's **Logs** in the Cloudflare dashboard; a failed run (bad key, missing function, Supabase down) shows as an error there.
+
 ### Shared password (existing deployment)
 
 ```sh

@@ -1,0 +1,17 @@
+name = "supabase-keepalive"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+# Twice a day (UTC). Supabase says a few database requests each day keeps a Free project active.
+[triggers]
+crons = ["17 6 * * *", "17 18 * * *"]
+
+[vars]
+SUPABASE_URL = "https://ogtmirnjzsunuvpkxelm.supabase.co"
+
+# Secret (set with: npx wrangler secret put SUPABASE_PUBLISHABLE_KEY)
+# SUPABASE_PUBLISHABLE_KEY = the project's publishable key, the same one Heroku uses.
+
+[observability]
+enabled = true
